@@ -1,4 +1,5 @@
 # Replay supplement for A sharp bound on pair formation in the Yukawa-SYK dot
+Research record: [A sharp bound on pair formation in the Yukawa-SYK dot](https://supermatics.io/research/yukawa-syk-dot).
 
 Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
 
