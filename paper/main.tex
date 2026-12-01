@@ -27,7 +27,7 @@ The comparison is with an infinite $\gamma=2$ Eliashberg operator. A weak-width 
 
 The result concerns the highest linear instability among eligible normal saddles; it does not choose the thermodynamically preferred saddle. It is not a bound on a discontinuous transition, a noncentered saddle or a finite-$N$ transition. Figure~\ref{fig:transfer-ceiling} maps the comparison, and Figure~\ref{fig:ceiling-limit} plots the exact strong-coupling comparison curve.
 
-\begin{table}[!hb]
+\begin{table}[htbp]
 \centering
 \footnotesize
 \begin{tabular}{>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}}
@@ -55,8 +55,10 @@ Closed flavor-interval extension & $r\in[99/50,101/50]$ only & certified & Secti
 \caption{At equal flavor, $r=2$, the limiting operator $S_\infty := (3m/16)A$ in Appendix~\ref{sec:limit} has spectral top $\sup\spec S_\infty=(\tau_*/\tau)^2$. With $x=\tau/\tau_*$, the plotted formula is $x^{-2}$, and its unit-eigenvalue crossing at $x=1$ marks the ceiling. Theorem~\ref{thm:main} gives $\tau_{\lin}<\tau_*$ for every finite $a$ and $\tau_{\lin}\to\tau_*$ as $a\to\infty$. This is the exact limiting comparison and theorem's bound, not a finite-coupling pairing curve or measurement. Source: \texttt{paper/main.tex}, Appendix~\ref{sec:limit} and Theorem~\ref{thm:main}; the coefficient enclosure is documented in \texttt{replay/gamma-two.md}.}
 \label{fig:ceiling-limit}
 \end{figure}
+\clearpage
 \section{Statement and model}\label{sec:statement}
 In a dot the electronic band is a single level, so a bound based on the height of a density of states is vacuous. The factor $3/8$ in the strong-coupling limit and the limiting eigenproblem are due to Esterlis and Schmalian \cite[Eq.~(35)--(37)]{ES}. The proof here controls the approach to the limit and excludes overshoot. The companion continuum result \cite{Continuum} instead compares directly with a $\gamma=1$ transfer. That comparison is not used here: the effective dot transfer at finite coupling need not lie below its limit frequency by frequency.
+
 Use energy units $\tau=k_BT$, $\omega_n=\pi\tau(2n+1)$ and $\nu_j=2\pi\tau j$. The positive coordinate propagator has bare value $(\nu_j^2+\Omega_0^2)^{-1}$, where $\Omega_0>0$ is the bare oscillator energy. At zero chemical potential the centered normal and linearized anomalous equations are
 \begin{equation}\label{eq:saddle}
 \begin{aligned}

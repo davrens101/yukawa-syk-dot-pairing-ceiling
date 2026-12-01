@@ -105,6 +105,7 @@ def ceiling_limit():
                 fontsize=9, color=INK)
     ax.set_xlim(0.45, 1.55)
     ax.set_ylim(0, 5.1)
+    ax.set_xlabel(r"Normalized temperature, $x=\tau/\tau_*$", labelpad=8)
     ax.set_ylabel(r"Spectral top of the limiting operator, $\sup\mathrm{spec}\,S_\infty$",
                   labelpad=8)
     ax.set_title(r"Equal-flavor strong-coupling comparison ($r=2$)",
