@@ -1,4 +1,19 @@
 # Replay supplement for A sharp bound on pair formation in the Yukawa-SYK dot
+
+## Readable paper overview
+
+The equal-flavor Yukawa--SYK dot has a strict upper bound on its highest linear pairing-instability temperature at every finite positive coupling, and the bound is attained in the strong-coupling limit. This result is for centered, causal large-$N$ normal saddles with the full phonon polarization; it is not a bound on a first-order transition. At $r=2$, the coefficient $\tau_*/\Omega_0=C_\infty\sqrt{3/8}$ is enclosed in $[0.1118965174138946,0.1118965174138948]$, conditional on the analytic tail estimates stated in `replay/gamma-two.md`. A separate extension covers only $r\in[99/50,101/50]$; no all-coupling upper bound is claimed for general $r$.
+
+| Result | Scope | Status | Evidence |
+|---|---|---|---|
+| Strict finite-coupling ceiling and matching strong-coupling limit | Centered, causal equal-flavor dot; large-$N$ first | PROVED | `paper/main.tex`, Theorem 1 |
+| Numerical ceiling coefficient enclosure | Equal flavor, $r=2$ | CERTIFIED, conditional on stated analytic tail estimates | Abstract; `replay/gamma-two.md` |
+| Closed flavor-interval extension | $r\in[99/50,101/50]$ only | CERTIFIED | Manuscript statement; `replay/flavor/` |
+
+![The theorem map connects the centered, causal equal-flavor normal saddle and its linear pairing eigenproblem to the finite-coupling ceiling and strong-coupling attainment.](paper/figures/transfer_ceiling.png)
+
+![Exact strong-coupling comparison curve $x^{-2}$ for equal flavor, with the unit-eigenvalue ceiling at normalized temperature $x=1$; this is a limiting comparison, not a measurement or finite-coupling curve.](paper/figures/ceiling_limit.png)
+
 Research record: [A sharp bound on pair formation in the Yukawa-SYK dot](https://supermatics.io/research/yukawa-syk-dot).
 
 Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
