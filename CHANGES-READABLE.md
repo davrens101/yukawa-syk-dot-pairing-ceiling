@@ -13,7 +13,7 @@
 ## Page counts and PDF build
 - Original `paper/main.tex` (`git show HEAD:paper/main.tex`, compiled with Tectonic): 10 pages
 - Revised `_readable/main.pdf` (untracked; repo tracks no PDF): 12 pages
-- `_readable/main.pdf` SHA-256: `98a177dc4fc4b681008cb89a6cc4597b8dd6eb7541613a49927823b5d9569719`
+- `_readable/main.pdf` SHA-256: `fcc641b69fe57c5f8a1b67edb7f4329e912ba41b0333b0d4c35db636eb265b2c`
 - Undefined references check (`rg -ni 'undefined|citation.*undefined|undefined.*citation|undefined reference' _readable/main.log _readable/main.blg`): no undefined references.
 
 ## Verbatim theorem-environment check
