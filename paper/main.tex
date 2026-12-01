@@ -27,39 +27,36 @@ The comparison is with an infinite $\gamma=2$ Eliashberg operator. A weak-width 
 
 The result concerns the highest linear instability among eligible normal saddles; it does not choose the thermodynamically preferred saddle. It is not a bound on a discontinuous transition, a noncentered saddle or a finite-$N$ transition. Figure~\ref{fig:transfer-ceiling} maps the comparison, and Figure~\ref{fig:ceiling-limit} plots the exact strong-coupling comparison curve.
 
-\begin{table}[htbp]
+\begin{table}[!hb]
 \centering
-\normalsize
-\begin{tabular}{>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}}
 \toprule
 Result & Conditions & Status & Where in the paper \\
 \midrule
 Strict finite-coupling ceiling; strong-coupling limit matches it & Centered, causal equal-flavor dot; large-$N$ first & proved & Theorem~\ref{thm:main} \\
-Numerical ceiling coefficient enclosure & Equal flavor, $r=2$ & certified & Abstract; \path{replay/gamma-two.md} \\
-Closed flavor-interval extension & $r\in[99/50,101/50]$ only & certified & Flavor-interval statement \\
+Numerical ceiling coefficient enclosure & Equal flavor, $r=2$ & certified, conditional on stated analytic tail estimates & Abstract; \path{replay/gamma-two.md} \\
+Closed flavor-interval extension & $r\in[99/50,101/50]$ only & certified & Section~\ref{sec:statement} (Flavor interval); \texttt{replay/flavor/} \\
 \bottomrule
 \end{tabular}
 \caption{Results at a glance.}
 \label{tab:results}
 \end{table}
-
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.95\linewidth]{figures/transfer_ceiling.pdf}
+\includegraphics[width=.86\linewidth]{figures/transfer_ceiling.pdf}
 \caption{Argument map for the equal-flavor point $r=2$: the centered, causal normal saddle defines the pairing problem; finite-coupling estimates put the linear instability strictly below the $\gamma=2$ comparison ceiling, while the strong-coupling limit attains it. This schematic summarizes the proof architecture; it is not a certificate or measurement. Source: \texttt{paper/main.tex}, Theorem~\ref{thm:main}.}
 \label{fig:transfer-ceiling}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.86\linewidth]{figures/ceiling_limit.pdf}
-\caption{At equal flavor, $r=2$, the strong-coupling limit in Appendix~\ref{sec:limit} has spectral top $\sup\spec S_\infty=(\tau_*/\tau)^2$. With $x=\tau/\tau_*$, the plotted formula is $x^{-2}$, and its unit-eigenvalue crossing at $x=1$ marks the ceiling. Theorem~\ref{thm:main} gives $\tau_{\lin}<\tau_*$ for every finite $a$ and $\tau_{\lin}\to\tau_*$ as $a\to\infty$. This is the exact limiting comparison and theorem's bound, not a finite-coupling pairing curve or measurement. Source: \texttt{paper/main.tex}, Appendix~\ref{sec:limit} and Theorem~\ref{thm:main}; the coefficient enclosure is documented in \texttt{replay/gamma-two.md}.}
+\includegraphics[width=.78\linewidth]{figures/ceiling_limit.pdf}
+\caption{At equal flavor, $r=2$, the limiting operator $S_\infty := (3m/16)A$ in Appendix~\ref{sec:limit} has spectral top $\sup\spec S_\infty=(\tau_*/\tau)^2$. With $x=\tau/\tau_*$, the plotted formula is $x^{-2}$, and its unit-eigenvalue crossing at $x=1$ marks the ceiling. Theorem~\ref{thm:main} gives $\tau_{\lin}<\tau_*$ for every finite $a$ and $\tau_{\lin}\to\tau_*$ as $a\to\infty$. This is the exact limiting comparison and theorem's bound, not a finite-coupling pairing curve or measurement. Source: \texttt{paper/main.tex}, Appendix~\ref{sec:limit} and Theorem~\ref{thm:main}; the coefficient enclosure is documented in \texttt{replay/gamma-two.md}.}
 \label{fig:ceiling-limit}
 \end{figure}
-
-\section{Statement and model}
-In a dot the electronic band is a single level, so a bound based on the height of a density of states is vacuous. The factor $3/8$ in that limit and the limiting eigenproblem are due to Esterlis and Schmalian \cite[Eq.~(35)--(37)]{ES}. The proof here controls the approach to the limit and excludes overshoot. The companion continuum result \cite{Continuum} instead compares directly with a $\gamma=1$ transfer. That comparison is not used here: the effective dot transfer at finite coupling need not lie below its limit frequency by frequency.
-
+\section{Statement and model}\label{sec:statement}
+In a dot the electronic band is a single level, so a bound based on the height of a density of states is vacuous. The factor $3/8$ in the strong-coupling limit and the limiting eigenproblem are due to Esterlis and Schmalian \cite[Eq.~(35)--(37)]{ES}. The proof here controls the approach to the limit and excludes overshoot. The companion continuum result \cite{Continuum} instead compares directly with a $\gamma=1$ transfer. That comparison is not used here: the effective dot transfer at finite coupling need not lie below its limit frequency by frequency.
 Use energy units $\tau=k_BT$, $\omega_n=\pi\tau(2n+1)$ and $\nu_j=2\pi\tau j$. The positive coordinate propagator has bare value $(\nu_j^2+\Omega_0^2)^{-1}$, where $\Omega_0>0$ is the bare oscillator energy. At zero chemical potential the centered normal and linearized anomalous equations are
 \begin{equation}\label{eq:saddle}
 \begin{aligned}
@@ -89,6 +86,61 @@ This is an exact statement about the normal-saddle linear instability, with comp
 \noindent\textbf{Flavor interval (certified).} With the same centered causal normal-state hypotheses and real singlet channel, the bound holds for $r=b/a\in[99/50,101/50]$ only: at every finite $a>0$ and fixed $\Omega_0>0$, $\tau_{\lin}<C_\infty\sqrt{3/(4r)}\,\Omega_0$, with equality in the limit $a\to\infty$. An all-coupling upper bound at general $r$ is not claimed. The finite-width interval strips enclose the closed ratio interval at once, the weak- and wide-width estimates use its rational endpoints, and the finite rational lemmas are checked in Lean~4; the proof and replay are in the companion's \texttt{flavor/} directory. As in the theorem, $N\to\infty$ first; this is not a bound on a discontinuous, noncentered or finite-$N$ transition.
 
 \appendix
+\section{Elimination of the static transfer}
+Set $E=\pi\tau$, $B=a\tau/E^4$, $d_j=E^2D_j$, $h_n=-E\Im G_n=1/U_n>0$ for $n\ge0$, and write $H$ for the signed full-line reflection of $h$ about $-1/2$ (distinct from the harmonic sums $H_n$). Use
+\[
+ \sigma=\sqrt{Bd_0},\quad \epsilon=1/\sigma,\quad p=B/\sigma,\quad q_n=\sigma h_n,\quad Q=\sigma H,\quad m=\frac{\Omega_0^2}{rE^2},\quad K_j=pd_j\ (j\ge1).
+\]
+The difference of two bubbles is exactly $rB(\|H\|^2-\langle H,S_jH\rangle)=(rB/2)\|H-S_jH\|^2$, where $S_j$ shifts the full-line sequence. Thus
+\begin{equation}\label{eq:scaled}
+\begin{aligned}
+ d_j^{-1}&=4j^2+p\epsilon+\frac{rp\epsilon}{2}\|Q-S_jQ\|^2, &
+ m&=p\epsilon/r+2p\epsilon\sum_{n\ge0}q_n^2,\\
+ q_n&=t\big(\epsilon(w_n+J_n)\big), &
+ J_n&=\sum_{j\ge1}K_j(Q_{n+j}+Q_{n-j}),\quad t(x)=\frac{\sqrt{x^2+4}-x}{2}.
+\end{aligned}
+\end{equation}
+Indeed the last line solves $U_n-\sigma^2/U_n=w_n+J_n$. In the static equation the first term has a positive sign: it is the remaining dressed inverse susceptibility. Canonical spectral mass gives $h_n\le1/w_n$ and absolute convergence of the bubbles. Shifted overlaps of an $\ell^2$ sequence vanish at infinity, so $\Pi_j\to0$. Dyson's equation gives $\lim\nu_j^2D_j=1$. Consequently the positive Stieltjes measure in $D(i\nu)=\int(\nu^2+x)^{-1}\,d\mu_D(x)$ has mass one, by monotone convergence. In particular, for $0<l<h$,
+\begin{equation}\label{eq:stiel}
+ 0\le d_l-d_h\le\tfrac14(l^{-2}-h^{-2}),\qquad 0<d_j\le(4j^2)^{-1}.
+\end{equation}
+The difference bound follows by subtracting the two positive resolvents under the integral. These bounds do not replace the true transfer by a bare oscillator.
+
+The symmetrized full-line pairing matrix has positive entries and commutes with reflection; its largest eigenvalue is attained in the reflection-even sector. Folding gives $B\,h_n(d_{|n-m|}+d_{n+m+1})h_m$. Congruencing one minus this operator by the diagonal $1/\sqrt{w_n h_n}$ and using the normal equation cancels $d_0$ exactly. This diagonal and its inverse are bounded at a fixed state, since the normal equation gives $U_n=w_n+O(1)$. The resulting operator is $I-S$, where, with $P_{nm}=K_{|n-m|}-K_{n+m+1}$ for $n\ne m$,
+\begin{equation}\label{eq:pair}
+ \begin{aligned}
+ S_{nm}&=(K_{|n-m|}+K_{n+m+1})\sqrt{q_nq_m/(w_nw_m)}\quad(n\ne m),\\
+ S_{nn}&=\frac{2K_{w_n}q_n-\sum_{m\ne n}P_{nm}q_m}{w_n}.
+ \end{aligned}
+\end{equation}
+The diagonal Hankel transfer is not a zero transfer. The positive off-diagonal envelopes have summable squares by grouping by difference and sum, and the diagonal vanishes at infinity. Thus $S$ is compact and its spectral top is strictly below one exactly when the linearized state is strictly stable. The same compactness argument applies to \eqref{eq:gamma}.
+
+At $r=2$ and $\tau\ge\tau_*$, the static mass satisfies $m\le16\kappa/3$. Three regions suffice. The next section states the short weak-width estimate and the domains of the other two estimates. Appendices give their analytic and interval details.
+
+\section{Excluding pairing above the plateau}
+First, $B\le25/13$ suffices at any width. In the quadratic form of $S$, replace the off-diagonal Toeplitz-plus-Hankel term by $P_{nm}+2K_{n+m+1}$. The contribution of the first part together with the negative diagonal in \eqref{eq:pair} is precisely
+\[
+ -\sum_{n<m}P_{nm}\left(\sqrt{q_m/w_n}\,x_n-\sqrt{q_n/w_m}\,x_m\right)^2\le0.
+\]
+For complex sequences replace the square by a modulus squared. Since $K_jq_n=pd_j\sigma h_n=Bd_jh_n$, Schur weights $1/w_n$ bound the remaining Hankel top by
+\[
+ \frac{B}{2}\sum_{m\ge0}\frac1{(m+1)^2(2m+1)^2}<\frac{B}{2}\frac{26}{25}.
+\]
+The first three terms are $1,1/36,1/225$; using $2j-1\ge7j/4$ for $j\ge4$ bounds the remainder by $16/(49\cdot81)$. This strict estimate applies also for arbitrary positive $r$.
+
+Next, Appendix~\ref{app:wide} proves stability at all widths $\sigma\ge180$ with $m\le16\kappa/3$. Appendix~\ref{app:cover} and the replay exclude the strip $15/32\le\sigma\le180$. These regions cover the problem: at $r=2$ the positive static mass term gives $B\le2m\sigma^2$. If $m\le16\kappa/3<4.046104720$ and $\sigma\le15/32$, then $B<25/13$. Thus there is no linear instability at any $\tau\ge\tau_*$.
+
+The exclusion is strict for the supremum as well. Fix $a>0$ and consider any sequence of eligible states with $\tau\to\tau_*$. Along it $B$ remains bounded above and below. The static equation bounds $\sigma$ away from zero, and if $\sigma\to\infty$ then $q_n^2\le1+B/(4\sigma^2)$ (proved below) would give $h_n\to0$ at every $n$. Since $h_n\le1/w_n$, dominated convergence in $m=B/(2\sigma^2)+2B\sum h_n^2$ would give $m\to0$, a contradiction. Take a convergent subsequence of widths and of every individual $h_n,d_j$. The bounds in \eqref{eq:stiel}, the scaled equations, the static equation and the causal bound pass to the limit by summable domination. These are the only properties the exclusions require. Moreover $S$ converges in operator norm by the same off-diagonal and diagonal bounds used for compactness. Its limiting top is strictly below one, so no unstable sequence can approach $\tau_*$ from below.
+
+\section{Attainment in the strong-coupling limit}\label{sec:limit}
+At fixed $r>0$ and $\tau>0$, let $B\to\infty$. Write $h_*=\sup_n h_n$. The static mass bounds it by $\sqrt{m/(2B)}$. The full nonstatic normal sum is bounded in modulus by $R=(5/6)Bh_*$, by \eqref{eq:stiel} and $\sum j^{-2}<5/3$. The positive root gives $h_n\ge1/(w_n+\sigma+R)$. An integral lower bound for its square gives $B\le m(1+\sigma+R)$, hence $\sigma\gtrsim B$ and $p$ stays bounded. Therefore $J_n$ is bounded (use $q_n^2\le1+B/(4\sigma^2)$). Uniformly in $n$,
+\[
+ q_n=t(\epsilon w_n)+O\big(\epsilon/(1+\epsilon w_n)^2\big).
+\]
+This follows from $|t'|=t^2/(1+t^2)$ and a bounded shift of size $O(\epsilon)$ in its argument. The midpoint Riemann sum of $t^2$ tends to $4/3$, as is seen by $x=2\sinh v$. The signed static sequence $t(\epsilon w_n)$ has supremum at most one and total variation at most four on the full line. Its squared difference with its $j$-shift is at most $8j$. The squared $\ell^2$ norm of the error from replacing $Q$ by that sequence is $O(\epsilon)$. Thus for fixed $j$ the last term in the first line of \eqref{eq:scaled} tends to zero. We have $K_j\to(3m/16)j^{-2}$ and $q_n\to1$ for each fixed index. Uniform transfer and weight envelopes, with diagonal tails bounded by $O(1/w_n)$, give operator norm convergence to $(3m/16)A$. Its top is $(\tau_*/\tau)^2$ at $r=2$. At each fixed $\tau<\tau_*$ this exceeds one. Appendix~\ref{app:exist} supplies a centered normal state at that temperature for each $a$, and the convergence applies to every such choice. This proves the matching lower limit in Theorem~\ref{thm:main}. For arbitrary fixed $r>0$, the proof gives the operator limit at fixed $\tau$ and $\liminf_{a\to\infty} k_BT_{\rm lin}\ge C_\infty\sqrt{3/(4r)}\,\Omega_0$. We do not claim an upper bound here that rules out unstable $\tau(a)$ escaping to infinity at general $r$.
+
+
+
 \section{Wide-state comparison}\label{app:wide}
 In this appendix $r=2$, $m\le16\kappa/3<304/75$, and initially $\epsilon\le1/100$. Set $\alpha=p/4$, $A_*=4/5$, and write $\zeta_s=\sum_{j\ge1}j^{-s}$. All scalar guards used below have rational or Arb checks in \texttt{replay.py}. The few trial-vector bounds concern the infinite operator \eqref{eq:gamma}, not a truncated normal saddle.
 
@@ -229,60 +281,6 @@ Now take $W\downarrow0$ along a weakly convergent subsequence of the electron an
               \le \frac1{a\tau e[-\Im G(z)]}.
 \]
 The resulting uniform bound on $-\Im G$ excludes atoms of $\mu$. But $e>0$ requires a positive elastic weight and hence such an atom. Thus $e=0$ and the limit is an eligible causal dot state with the prescribed bare parameters. No uniqueness claim is needed.
-\section{Elimination of the static transfer}
-Set $E=\pi\tau$, $B=a\tau/E^4$, $d_j=E^2D_j$, $h_n=-E\Im G_n=1/U_n>0$ for $n\ge0$, and write $H$ for the signed full-line reflection of $h$ about $-1/2$ (distinct from the harmonic sums $H_n$). Use
-\[
- \sigma=\sqrt{Bd_0},\quad \epsilon=1/\sigma,\quad p=B/\sigma,\quad q_n=\sigma h_n,\quad Q=\sigma H,\quad m=\frac{\Omega_0^2}{rE^2},\quad K_j=pd_j\ (j\ge1).
-\]
-The difference of two bubbles is exactly $rB(\|H\|^2-\langle H,S_jH\rangle)=(rB/2)\|H-S_jH\|^2$, where $S_j$ shifts the full-line sequence. Thus
-\begin{equation}\label{eq:scaled}
-\begin{aligned}
- d_j^{-1}&=4j^2+p\epsilon+\frac{rp\epsilon}{2}\|Q-S_jQ\|^2, &
- m&=p\epsilon/r+2p\epsilon\sum_{n\ge0}q_n^2,\\
- q_n&=t\big(\epsilon(w_n+J_n)\big), &
- J_n&=\sum_{j\ge1}K_j(Q_{n+j}+Q_{n-j}),\quad t(x)=\frac{\sqrt{x^2+4}-x}{2}.
-\end{aligned}
-\end{equation}
-Indeed the last line solves $U_n-\sigma^2/U_n=w_n+J_n$. In the static equation the first term has a positive sign: it is the remaining dressed inverse susceptibility. Canonical spectral mass gives $h_n\le1/w_n$ and absolute convergence of the bubbles. Shifted overlaps of an $\ell^2$ sequence vanish at infinity, so $\Pi_j\to0$. Dyson's equation gives $\lim\nu_j^2D_j=1$. Consequently the positive Stieltjes measure in $D(i\nu)=\int(\nu^2+x)^{-1}\,d\mu_D(x)$ has mass one, by monotone convergence. In particular, for $0<l<h$,
-\begin{equation}\label{eq:stiel}
- 0\le d_l-d_h\le\tfrac14(l^{-2}-h^{-2}),\qquad 0<d_j\le(4j^2)^{-1}.
-\end{equation}
-The difference bound follows by subtracting the two positive resolvents under the integral. These bounds do not replace the true transfer by a bare oscillator.
-
-The symmetrized full-line pairing matrix has positive entries and commutes with reflection; its largest eigenvalue is attained in the reflection-even sector. Folding gives $B\,h_n(d_{|n-m|}+d_{n+m+1})h_m$. Congruencing one minus this operator by the diagonal $1/\sqrt{w_n h_n}$ and using the normal equation cancels $d_0$ exactly. This diagonal and its inverse are bounded at a fixed state, since the normal equation gives $U_n=w_n+O(1)$. The resulting operator is $I-S$, where, with $P_{nm}=K_{|n-m|}-K_{n+m+1}$ for $n\ne m$,
-\begin{equation}\label{eq:pair}
- \begin{aligned}
- S_{nm}&=(K_{|n-m|}+K_{n+m+1})\sqrt{q_nq_m/(w_nw_m)}\quad(n\ne m),\\
- S_{nn}&=\frac{2K_{w_n}q_n-\sum_{m\ne n}P_{nm}q_m}{w_n}.
- \end{aligned}
-\end{equation}
-The diagonal Hankel transfer is not a zero transfer. The positive off-diagonal envelopes have summable squares by grouping by difference and sum, and the diagonal vanishes at infinity. Thus $S$ is compact and its spectral top is strictly below one exactly when the linearized state is strictly stable. The same compactness argument applies to \eqref{eq:gamma}.
-
-At $r=2$ and $\tau\ge\tau_*$, the static mass satisfies $m\le16\kappa/3$. Three regions suffice. The next section states the short weak-width estimate and the domains of the other two estimates. Appendices give their analytic and interval details.
-
-\section{Excluding pairing above the plateau}
-First, $B\le25/13$ suffices at any width. In the quadratic form of $S$, replace the off-diagonal Toeplitz-plus-Hankel term by $P_{nm}+2K_{n+m+1}$. The contribution of the first part together with the negative diagonal in \eqref{eq:pair} is precisely
-\[
- -\sum_{n<m}P_{nm}\left(\sqrt{q_m/w_n}\,x_n-\sqrt{q_n/w_m}\,x_m\right)^2\le0.
-\]
-For complex sequences replace the square by a modulus squared. Since $K_jq_n=pd_j\sigma h_n=Bd_jh_n$, Schur weights $1/w_n$ bound the remaining Hankel top by
-\[
- \frac{B}{2}\sum_{m\ge0}\frac1{(m+1)^2(2m+1)^2}<\frac{B}{2}\frac{26}{25}.
-\]
-The first three terms are $1,1/36,1/225$; using $2j-1\ge7j/4$ for $j\ge4$ bounds the remainder by $16/(49\cdot81)$. This strict estimate applies also for arbitrary positive $r$.
-
-Next, Appendix~\ref{app:wide} proves stability at all widths $\sigma\ge180$ with $m\le16\kappa/3$. Appendix~\ref{app:cover} and the replay exclude the strip $15/32\le\sigma\le180$. These regions cover the problem: at $r=2$ the positive static mass term gives $B\le2m\sigma^2$. If $m\le16\kappa/3<4.046104720$ and $\sigma\le15/32$, then $B<25/13$. Thus there is no linear instability at any $\tau\ge\tau_*$.
-
-The exclusion is strict for the supremum as well. Fix $a>0$ and consider any sequence of eligible states with $\tau\to\tau_*$. Along it $B$ remains bounded above and below. The static equation bounds $\sigma$ away from zero, and if $\sigma\to\infty$ then $q_n^2\le1+B/(4\sigma^2)$ (proved below) would give $h_n\to0$ at every $n$. Since $h_n\le1/w_n$, dominated convergence in $m=B/(2\sigma^2)+2B\sum h_n^2$ would give $m\to0$, a contradiction. Take a convergent subsequence of widths and of every individual $h_n,d_j$. The bounds in \eqref{eq:stiel}, the scaled equations, the static equation and the causal bound pass to the limit by summable domination. These are the only properties the exclusions require. Moreover $S$ converges in operator norm by the same off-diagonal and diagonal bounds used for compactness. Its limiting top is strictly below one, so no unstable sequence can approach $\tau_*$ from below.
-
-\section{Attainment in the strong-coupling limit}\label{sec:limit}
-At fixed $r>0$ and $\tau>0$, let $B\to\infty$. Write $h_*=\sup_n h_n$. The static mass bounds it by $\sqrt{m/(2B)}$. The full nonstatic normal sum is bounded in modulus by $R=(5/6)Bh_*$, by \eqref{eq:stiel} and $\sum j^{-2}<5/3$. The positive root gives $h_n\ge1/(w_n+\sigma+R)$. An integral lower bound for its square gives $B\le m(1+\sigma+R)$, hence $\sigma\gtrsim B$ and $p$ stays bounded. Therefore $J_n$ is bounded (use $q_n^2\le1+B/(4\sigma^2)$). Uniformly in $n$,
-\[
- q_n=t(\epsilon w_n)+O\big(\epsilon/(1+\epsilon w_n)^2\big).
-\]
-This follows from $|t'|=t^2/(1+t^2)$ and a bounded shift of size $O(\epsilon)$ in its argument. The midpoint Riemann sum of $t^2$ tends to $4/3$, as is seen by $x=2\sinh v$. The signed static sequence $t(\epsilon w_n)$ has supremum at most one and total variation at most four on the full line. Its squared difference with its $j$-shift is at most $8j$. The squared $\ell^2$ norm of the error from replacing $Q$ by that sequence is $O(\epsilon)$. Thus for fixed $j$ the last term in the first line of \eqref{eq:scaled} tends to zero. We have $K_j\to(3m/16)j^{-2}$ and $q_n\to1$ for each fixed index. Uniform transfer and weight envelopes, with diagonal tails bounded by $O(1/w_n)$, give operator norm convergence to $(3m/16)A$. Its top is $(\tau_*/\tau)^2$ at $r=2$. At each fixed $\tau<\tau_*$ this exceeds one. Appendix~\ref{app:exist} supplies a centered normal state at that temperature for each $a$, and the convergence applies to every such choice. This proves the matching lower limit in Theorem~\ref{thm:main}. For arbitrary fixed $r>0$, the proof gives the operator limit at fixed $\tau$ and $\liminf_{a\to\infty} k_BT_{\rm lin}\ge C_\infty\sqrt{3/(4r)}\,\Omega_0$. We do not claim an upper bound here that rules out unstable $\tau(a)$ escaping to infinity at general $r$.
-
-
 \section*{Scope and reproducibility}
 The plateau is a result about the centered normal equations, with no modification of their dynamical polarization. It can bound an equilibrium critical temperature only when that transition is continuous out of an eligible normal state. Recent spectral work on the conformal dot and near-critical related models \cite{SS,DK} addresses a different regime; we do not use it to infer an all-coupling bound. The replay supplement, \DOTSUPPDOI, contains the finite inequalities, exact variants of the normalization and weak guards, and the separate infinite-tail enclosure of $C_\infty$. The precise theorem is in terms of the spectral constant even without its numerical enclosure. The source mirror is \DOTREPO, and the paper record is \DOTDOI.
 
