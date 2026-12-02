@@ -1,3 +1,7 @@
+Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/yukawa-syk-dot-pairing-ceiling; archived copy with full history. Licence unchanged.
+
+Zenodo: <https://doi.org/10.5281/zenodo.24371778>
+
 # Replay supplement for A sharp bound on pair formation in the Yukawa-SYK dot
 
 ## Readable paper overview
