@@ -1,6 +1,6 @@
 Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
 
-README.md was edited after release and is excluded from this check.
+README.md and CITATION.cff were edited after release and are excluded from this check.
 
 Zenodo: <https://doi.org/10.5281/zenodo.24371778>
 
@@ -51,7 +51,7 @@ With Python 3.13, install the pinned replay dependencies and run the driver from
 ```sh
 python -m pip install python-flint==0.9.0 numpy==2.5.5 scipy==1.18.1
 python -B replay/run.py
-grep -vE ' [*]?(\./)?README\.md MANIFEST.sha256 | sha256sum -c -
+grep -vE ' [*]?(\./)?(README\.md|CITATION\.cff)$' MANIFEST.sha256 | sha256sum -c -
 ```
 
 The driver checks the equal-flavor and closed flavor-interval certificates, the finite-cover counts, and the expected mutation refusals. It takes several minutes on one CPU. Do not use Python's optimization mode.
