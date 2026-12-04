@@ -1,10 +1,11 @@
-Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
-
-Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
-
-Zenodo: <https://doi.org/10.5281/zenodo.24371778>
-
 # Replay supplement for A sharp bound on pair formation in the Yukawa-SYK dot
+
+Replay checks for a sharp upper bound on linear pairing onset at the equal-flavor Yukawa-SYK dot saddle.
+
+**Preprint, sole author: Davis Rens.** Lean covers the finite core only.
+
+Quick check (see dependencies below): `python -B replay/run.py`.
+
 
 ## Readable paper overview
 
@@ -77,3 +78,7 @@ The GitHub Actions workflow runs the replay and its mutation checks, verifies th
 The replay code and Lean sources are licensed under Apache-2.0; the preprint is distributed under CC-BY-4.0 through its Zenodo record. The related gamma-model certificate retains its own record and license.
 
 AI agents contributed proofs, certificates, code, Lean sources, and manuscript drafts or edits under the author's direction and review.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
+
+Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
