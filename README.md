@@ -1,4 +1,6 @@
-Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/yukawa-syk-dot-pairing-ceiling; archived copy with full history. Licence unchanged.
+Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
+
+README.md was edited after release and is excluded from this check.
 
 Zenodo: <https://doi.org/10.5281/zenodo.24371778>
 
@@ -18,11 +20,11 @@ The equal-flavor Yukawa--SYK dot has a strict upper bound on its highest linear 
 
 ![Exact strong-coupling comparison curve $x^{-2}$ for equal flavor, with the unit-eigenvalue ceiling at normalized temperature $x=1$; this is a limiting comparison, not a measurement or finite-coupling curve.](paper/figures/ceiling_limit.png)
 
-Research record: [A sharp bound on pair formation in the Yukawa-SYK dot](https://supermatics.io/research/yukawa-syk-dot).
+Research record: [A sharp bound on pair formation in the Yukawa-SYK dot](https://doi.org/10.5281/zenodo.24371778).
 
-Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
+Davis Rens, SuperMatics (acquired 2026) ([ORCID](https://orcid.org/0000-0001-5839-5197)).
 
-This repository accompanies the preprint [A sharp bound on pair formation in the Yukawa-SYK dot](https://doi.org/10.5281/zenodo.24371778). The replay supplement is [10.5281/zenodo.24371782](https://doi.org/10.5281/zenodo.24371782). The source repository is [yukawa-syk-dot-pairing-ceiling](https://github.com/SuperMatics-Inc/yukawa-syk-dot-pairing-ceiling). The paper's interval enclosure for the gamma-two constant relies on the separate [gamma-model replay certificate](https://doi.org/10.5281/zenodo.24366341). It cites the related [continuum Yukawa-SYK bound](https://doi.org/10.5281/zenodo.24366469), which treats a different saddle.
+This repository accompanies the preprint [A sharp bound on pair formation in the Yukawa-SYK dot](https://doi.org/10.5281/zenodo.24371778). The replay supplement is [10.5281/zenodo.24371782](https://doi.org/10.5281/zenodo.24371782). The source repository is [yukawa-syk-dot-pairing-ceiling](https://github.com/davrens101/yukawa-syk-dot-pairing-ceiling). The paper's interval enclosure for the gamma-two constant relies on the separate [gamma-model replay certificate](https://doi.org/10.5281/zenodo.24366341). It cites the related [continuum Yukawa-SYK bound](https://doi.org/10.5281/zenodo.24366469), which treats a different saddle.
 
 ## Scope and evidence
 
@@ -49,7 +51,7 @@ With Python 3.13, install the pinned replay dependencies and run the driver from
 ```sh
 python -m pip install python-flint==0.9.0 numpy==2.5.5 scipy==1.18.1
 python -B replay/run.py
-sha256sum -c MANIFEST.sha256
+grep -vE ' [*]?(\./)?README\.md MANIFEST.sha256 | sha256sum -c -
 ```
 
 The driver checks the equal-flavor and closed flavor-interval certificates, the finite-cover counts, and the expected mutation refusals. It takes several minutes on one CPU. Do not use Python's optimization mode.
